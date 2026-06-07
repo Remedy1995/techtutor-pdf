@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechTutor PDF</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Course workspace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TT</div>
+          <div>
+            <p class="eyebrow">Technical Tutor</p>
+            <h1>TechTutor PDF</h1>
+          </div>
+        </div>
+
+        <section class="account-strip" aria-label="Account">
+          <div>
+            <span class="eyebrow">Workspace</span>
+            <strong id="accountLabel">Guest preview</strong>
+          </div>
+          <div class="account-actions">
+            <button id="billingBtn" class="plan-action" type="button" hidden>Free</button>
+            <button id="settingsBtn" class="icon-text-action" type="button" hidden>Settings</button>
+            <button id="accountBtn" class="secondary-action" type="button">Sign in</button>
+          </div>
+        </section>
+        <button id="verificationNotice" class="verification-notice" type="button" hidden>
+          Email verification required · resend link
+        </button>
+        <p id="usageNotice" class="usage-notice" hidden></p>
+
+        <section class="upload-panel" aria-labelledby="upload-title">
+          <h2 id="upload-title">Create Tutor</h2>
+          <label class="drop-zone" for="sourceFile">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Upload a technical PDF or notes</strong>
+            <span>PDF, TXT, or MD. Your source is extracted into grounded lessons.</span>
+          </label>
+          <input id="sourceFile" type="file" accept=".pdf,.txt,.md,text/plain,application/pdf" />
+          <textarea id="sourceText" rows="8" placeholder="Or paste a chapter, syllabus, lab manual, or certification notes here..."></textarea>
+          <button id="generateBtn" class="primary-action" type="button">
+            <span>Generate AI Tutor</span>
+          </button>
+          <p id="sourceStatus" class="status-line">Ready for Security+, networking, cloud, or CS material.</p>
+        </section>
+
+        <section class="course-list" aria-labelledby="library-title">
+          <div class="section-heading">
+            <h2 id="library-title">My Courses</h2>
+            <span id="libraryCount">0 saved</span>
+          </div>
+          <div id="courseLibrary" class="lesson-list" role="list"></div>
+        </section>
+
+        <section class="course-list" aria-labelledby="course-title">
+          <div class="section-heading">
+            <h2 id="course-title">Lesson Timeline</h2>
+            <span id="lessonCount">0 lessons</span>
+          </div>
+          <div id="lessonList" class="lesson-list" role="list"></div>
+        </section>
+      </aside>
+
+      <section class="main-stage">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Upload PDF → Tutor Video Course</p>
+            <h2 id="courseName">Turn hard technical PDFs into a teacher</h2>
+          </div>
+          <div class="topbar-controls">
+            <span id="aiStatus" class="ai-status">Local tutor</span>
+            <div class="topbar-actions" aria-label="Tutor modes">
+              <button class="mode-button is-active" type="button" data-mode="teach">Teach</button>
+              <button class="mode-button" type="button" data-mode="quiz">Quiz</button>
+              <button class="mode-button" type="button" data-mode="mastery">Mastery</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="workspace-grid">
+          <section class="lesson-player" aria-labelledby="lesson-title">
+            <div class="video-frame">
+              <div class="video-topline">
+                <span id="videoTime">00:00 / 04:30</span>
+                <span id="lessonSource">Grounded in uploaded content</span>
+              </div>
+              <div class="teacher-scene">
+                <div class="avatar" aria-hidden="true">
+                  <span></span>
+                </div>
+                <div class="board">
+                  <div class="slide-meta">
+                    <p class="eyebrow">Now Teaching</p>
+                    <span id="slideCount">Slide 1 of 1</span>
+                  </div>
+                  <h3 id="lesson-title">Upload material to begin</h3>
+                  <p id="lessonSummary">Your AI tutor will convert the source into a structured video lesson with explanations, diagrams, quizzes, and citations.</p>
+                  <div id="conceptChips" class="concept-chips"></div>
+                </div>
+              </div>
+              <div class="player-controls">
+                <button id="playBtn" class="icon-button" type="button" aria-label="Play lesson">▶</button>
+                <input id="progressSlider" type="range" min="0" max="100" value="0" aria-label="Lesson progress" />
+                <span id="narrationStatus" class="narration-status">Narration ready</span>
+                <button id="explainBtn" class="secondary-action" type="button">Explain simpler</button>
+              </div>
+            </div>
+
+            <div class="mode-panels">
+              <div id="teachPanel" class="mode-panel is-visible">
+                <div class="section-heading">
+                  <h3>Adaptive Explanation</h3>
+                  <span id="citationLabel">No citation yet</span>
+                </div>
+                <p id="adaptiveExplanation">Generate a tutor from your material, then pause anywhere and ask what you do not understand.</p>
+                <div id="diagramBox" class="diagram-box" aria-label="Generated diagram">
+                  <span>Source</span>
+                  <i></i>
+                  <span>Concept</span>
+                  <i></i>
+                  <span>Practice</span>
+                </div>
+              </div>
+
+              <div id="quizPanel" class="mode-panel">
+                <div class="section-heading">
+                  <h3>Checkpoint Quiz</h3>
+                  <span id="quizScore">0/0</span>
+                </div>
+                <div id="quizList" class="quiz-list"></div>
+              </div>
+
+              <div id="masteryPanel" class="mode-panel">
+                <div class="section-heading">
+                  <h3>Mastery Tracker</h3>
+                  <span id="masteryAverage">0%</span>
+                </div>
+                <div id="masteryList" class="mastery-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="tutor-chat" aria-labelledby="chat-title">
+            <div class="section-heading">
+              <h2 id="chat-title">Ask the Tutor</h2>
+              <span id="chatContext">At 00:00</span>
+            </div>
+            <div id="chatLog" class="chat-log" aria-live="polite">
+              <div class="message tutor">
+                <strong>AI Tutor</strong>
+                <p>Upload technical content and ask questions like “explain subnetting simpler” or “give me a real exam example.”</p>
+              </div>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input id="questionInput" type="text" placeholder="I don't understand this part..." autocomplete="off" />
+              <button type="submit">Ask</button>
+            </form>
+            <div class="prompt-grid" aria-label="Example questions">
+              <button type="button" data-question="Explain this with a real-world analogy">Analogy</button>
+              <button type="button" data-question="Make a diagram for this concept">Diagram</button>
+              <button type="button" data-question="Quiz me on this lesson">Quiz me</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="authDialog" class="auth-dialog">
+      <form id="authForm" class="auth-form">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Personal workspace</p>
+            <h2 id="authTitle">Sign in</h2>
+          </div>
+          <button id="closeAuthBtn" class="dialog-close" type="button" aria-label="Close">×</button>
+        </div>
+        <p id="authDescription">Continue your courses and keep lesson progress synchronized.</p>
+        <label id="emailField">
+          Email
+          <input id="authEmail" type="email" autocomplete="email" required />
+        </label>
+        <label id="passwordField">
+          Password
+          <input id="authPassword" type="password" minlength="10" autocomplete="current-password" required />
+        </label>
+        <p id="authError" class="form-error" role="alert"></p>
+        <button id="authSubmitBtn" class="primary-action" type="submit">Sign in</button>
+        <button id="authModeBtn" class="text-action" type="button">Create an account</button>
+        <button id="forgotPasswordBtn" class="text-action" type="button">Forgot password?</button>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog" class="auth-dialog">
+      <div class="auth-form">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Account controls</p>
+            <h2>Privacy & data</h2>
+          </div>
+          <button id="closeSettingsBtn" class="dialog-close" type="button" aria-label="Close">×</button>
+        </div>
+        <label class="consent-row">
+          <input id="analyticsConsent" type="checkbox" />
+          <span>Share optional product analytics to help improve the learning experience.</span>
+        </label>
+        <button id="exportDataBtn" class="secondary-action" type="button">Export my data</button>
+        <div class="danger-zone">
+          <strong>Delete account</strong>
+          <p>Deletion permanently removes your courses, progress, private files, and account records.</p>
+          <input id="deleteConfirmation" type="text" placeholder="Type DELETE" />
+          <button id="deleteAccountBtn" type="button">Delete permanently</button>
+        </div>
+        <p id="settingsError" class="form-error" role="alert"></p>
+      </div>
+    </dialog>
+
+    <footer class="legal-footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

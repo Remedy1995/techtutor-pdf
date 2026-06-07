@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DISABLE_INLINE_WORKER: "true"
+      DATABASE_PATH: /app/data/techtutor.sqlite
+      LOCAL_STORAGE_PATH: /app/data/objects
+    volumes:
+      - techtutor_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["npm", "run", "worker"]
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/techtutor.sqlite
+      LOCAL_STORAGE_PATH: /app/data/objects
+    volumes:
+      - techtutor_data:/app/data
+
+volumes:
+  techtutor_data:

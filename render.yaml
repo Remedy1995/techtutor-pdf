@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: techtutor
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/ready
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: techtutor-data
+      mountPath: /app/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4173
+      - key: DATABASE_PATH
+        value: /app/data/techtutor.sqlite
+      - key: LOCAL_STORAGE_PATH
+        value: /app/data/objects
+      - key: EMAIL_OUTBOX_PATH
+        value: /app/data/email-outbox
+      - key: DISABLE_INLINE_WORKER
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRO_PRICE_ID
+        sync: false
+      - key: SMTP_URL
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: STORAGE_DRIVER
+        value: local
+      - key: OBSERVABILITY_SECRET
+        generateValue: true
+      - key: LEGAL_ENTITY_NAME
+        sync: false
+      - key: PRIVACY_EMAIL
+        sync: false
+      - key: TERMS_JURISDICTION
+        sync: false

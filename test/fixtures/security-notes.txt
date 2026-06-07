@@ -1,0 +1,12 @@
+Subnetting divides a larger IP network into smaller logical networks. CIDR notation
+identifies how many bits belong to the network prefix. A /24 IPv4 network contains
+256 total addresses. Splitting it into /26 networks creates four subnets containing
+64 total addresses each.
+
+Authentication proves the identity of a user or system. Authorization determines
+which resources an authenticated identity may access. Accounting records activity
+so administrators can audit what happened.
+
+Incident response includes preparation, identification, containment, eradication,
+recovery, and lessons learned. Containment limits damage before the root cause is
+removed during eradication.
